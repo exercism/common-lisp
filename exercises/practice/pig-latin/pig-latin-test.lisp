@@ -104,8 +104,8 @@
       (is (string= "ymay" (pig-latin:translate phrase)))))
 
 (test a-whole-phrase
-    (let ((phrase "quick fast run"))
-      (is (string= "ickquay astfay unray" (pig-latin:translate phrase)))))
+    (let ((phrase "why do squids enjoy xrays"))
+      (is (string= "ywhay oday idssquay enjoyay xraysay" (pig-latin:translate phrase)))))
 
 (defun run-tests (&optional (test-or-suite 'pig-latin-suite))
   "Provides human readable results of test run. Default to entire suite."

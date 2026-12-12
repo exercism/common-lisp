@@ -20,7 +20,8 @@
       (otherwise (starts-with-p word (cdr search-list))))))
 
 (defun stop-p (word index)
-  (or (starts-with-p word +vowels+) (and (char= #\y (char word 0)) (= 1 index))))
+  (or (starts-with-p word +vowels+)
+      (and (char= #\y (char word 0)) (/= 0 index))))
 
 (defun take-consonants (word &optional (index 0))
   (cond
