@@ -15,6 +15,9 @@
 ;; Define and enter a new FiveAM test-suite
 (def-suite* armstrong-numbers-suite)
 
+(test zero-is-an-armstrong-number
+ (is (equal t (armstrong-numbers:armstrong-number-p 0))))
+
 (test single-digit-numbers-are-armstrong-numbers
  (is (equal t (armstrong-numbers:armstrong-number-p 5))))
 
