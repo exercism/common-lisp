@@ -56,9 +56,9 @@
       (is (string= "Xiwxmrk 1 2 3 xiwxmrk" (rotational-cipher:rotate text key)))))
 
 (test rotate-punctuation
-    (let ((text "Lets eat, Grandma!")
+    (let ((text "Let's eat, Grandma!")
           (key 21))
-      (is (string= "Gzon zvo, Bmviyhv!" (rotational-cipher:rotate text key)))))
+      (is (string= "Gzo'n zvo, Bmviyhv!" (rotational-cipher:rotate text key)))))
 
 (test rotate-all-letters
     (let ((text "The quick brown fox jumps over the lazy dog.")
