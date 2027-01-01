@@ -35,7 +35,7 @@
     (let ((nested (list 0 2 (list (list 2 3) 8 100 4 (list (list (list 50)))) -2)))
       (is (equal (list 0 2 2 3 8 100 4 50 -2) (flatten-array:flatten nested)))))
 
-(test 6-level-nesting
+(test 5-level-nesting-with-multiple-nested-arrays
     (let ((nested (list 1 (list 2 (list (list 3)) (list 4 (list (list 5))) 6 7) 8)))
       (is (equal (list 1 2 3 4 5 6 7 8) (flatten-array:flatten nested)))))
 
@@ -43,19 +43,19 @@
     (let ((nested (list 1 2 NIL)))
       (is (equal (list 1 2) (flatten-array:flatten nested)))))
 
-(test consecutive-null-values-at-the-front-of-the-list-are-omitted-from-the-final-result
+(test consecutive-null-values-at-the-front-of-the-array-are-omitted-from-the-final-result
     (let ((nested (list NIL NIL 3)))
       (is (equal (list 3) (flatten-array:flatten nested)))))
 
-(test consecutive-null-values-in-the-middle-of-the-list-are-omitted-from-the-final-result
+(test consecutive-null-values-in-the-middle-of-the-array-are-omitted-from-the-final-result
     (let ((nested (list 1 NIL NIL 4)))
       (is (equal (list 1 4) (flatten-array:flatten nested)))))
 
-(test 6-level-nest-list-with-null-values
+(test 4-level-nested-array-with-null-values
     (let ((nested (list 0 2 (list (list 2 3) 8 (list (list 100)) NIL (list (list NIL))) -2)))
       (is (equal (list 0 2 2 3 8 100 -2) (flatten-array:flatten nested)))))
 
-(test all-values-in-nested-list-are-null
+(test all-values-in-nested-array-are-null
     (let ((nested (list NIL (list (list (list NIL))) NIL NIL (list (list NIL NIL) NIL) NIL)))
       (is (equal (list) (flatten-array:flatten nested)))))
 
