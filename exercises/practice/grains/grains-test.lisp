@@ -29,6 +29,12 @@
 
 (test square-64 (is (equal 9223372036854775808 (grains:square 64))))
 
+(test square-0-is-invalid (is (equal nil (grains:square 0))))
+
+(test negative-square-is-invalid (is (equal nil (grains:square -1))))
+
+(test square-greater-than-64-is-invalid (is (equal nil (grains:square 65))))
+
 (test total-grains (is (equal 18446744073709551615 (grains:total))))
 
 (defun run-tests (&optional (test-or-suite 'grains-suite))
